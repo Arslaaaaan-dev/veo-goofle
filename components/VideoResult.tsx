@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
 */
 import React from 'react';
-import {ArrowPathIcon, PlusIcon, SparklesIcon} from './icons';
+import {ArrowPathIcon, DownloadIcon, PlusIcon, SparklesIcon} from './icons';
 
 interface VideoResultProps {
   videoUrl: string;
@@ -20,6 +20,15 @@ const VideoResult: React.FC<VideoResultProps> = ({
   onExtend,
   canExtend,
 }) => {
+  const handleDownload = () => {
+    const link = document.createElement('a');
+    link.href = videoUrl;
+    link.download = 'veo-studio-video.mp4';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   return (
     <div className="w-full flex flex-col items-center gap-8 p-8 bg-gray-800/50 rounded-lg border border-gray-700 shadow-2xl">
       <h2 className="text-2xl font-bold text-gray-200">
@@ -50,6 +59,12 @@ const VideoResult: React.FC<VideoResultProps> = ({
             Extend
           </button>
         )}
+        <button
+          onClick={handleDownload}
+          className="flex items-center gap-2 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors">
+          <DownloadIcon className="w-5 h-5" />
+          Download
+        </button>
         <button
           onClick={onNewVideo}
           className="flex items-center gap-2 px-6 py-3 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg transition-colors">
